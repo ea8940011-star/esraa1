@@ -2,14 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:investra/core/styles/colors.dart';
 
 class BuildProfileCard extends StatelessWidget {
-  const BuildProfileCard({super.key});
+  // 1. تعريف المتغيرات التي سيستقبلها الـ Widget
+  final String name;
+  final String image;
+
+  // 2. تحديث الـ Constructor لاستقبال هذه القيم
+  const BuildProfileCard({super.key, required this.name, required this.image});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.bgColor,
+        color: AppColors.bgColor, // تأكد أن bgColor معرف في AppColors
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -19,7 +24,10 @@ class BuildProfileCard extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Image.network(
-                  'https://i.pinimg.com/736x/a4/be/2d/a4be2d9b169649eae96098785afad294.jpg',
+                  // 3. استخدام الرابط الممرر أو رابط افتراضي إذا كان فارغاً
+                  image.isNotEmpty
+                      ? image
+                      : 'https://i.pinimg.com/736x/a4/be/2d/a4be2d9b169649eae96098785afad294.jpg',
                   width: 80,
                   height: 80,
                   fit: BoxFit.cover,
@@ -27,10 +35,7 @@ class BuildProfileCard extends StatelessWidget {
                     width: 80,
                     height: 80,
                     color: AppColors.gray2Color,
-                    child: const Icon(
-                      Icons.person,
-                      color: AppColors.gray2Color,
-                    ),
+                    child: const Icon(Icons.person, color: Colors.white),
                   ),
                 ),
               ),
@@ -43,11 +48,7 @@ class BuildProfileCard extends StatelessWidget {
                     color: AppColors.primaryColor,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
-                    Icons.edit,
-                    color: AppColors.bgColor,
-                    size: 14,
-                  ),
+                  child: const Icon(Icons.edit, color: Colors.white, size: 14),
                 ),
               ),
             ],
@@ -58,9 +59,12 @@ class BuildProfileCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  'Esraa Alaa',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                Text(
+                  name, // 4. عرض الاسم الممرر من صفحة الإعدادات
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
                 const Text(
